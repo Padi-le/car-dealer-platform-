@@ -1,13 +1,10 @@
 import { useState,useEffect } from 'react';
+import Navbar from '../componets/navbar_main';
 //call the api to fill the page 
 // this age will contain everything from best deals on leasing cars and parts 
 type PageId = 'home' | 'cars' | 'parts'
 
-const navPages: { id: PageId; label: string }[] = [
-  { id: 'home', label: 'Home' },
-  { id: 'cars', label: 'Cars' },
-  { id: 'parts', label: 'Parts' },
-]
+
 
 const products = [
     { name: '2022 Toyota Camry', detail: 'Used · 32,000 miles', price: '$24,500', category:"Cars" },
@@ -42,47 +39,15 @@ export default function Home() {
         : products.filter((product) => product.category === selectedCategory)
     
 
-    useEffect(() =>{
-        const updateActivePage = () => {
-            let currentPage: PageId = 'home'
-
-            for (const page of navPages) {
-            const section = document.getElementById(page.id)
-            if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.35) {
-                currentPage = page.id
-            }
-            }
-
-            setActivePage(currentPage)
-        }
-
-        window.addEventListener('scroll', updateActivePage, { passive: true })
-        updateActivePage()
-        return () => window.removeEventListener('scroll', updateActivePage)
-    },[])
-
     return (
         
         <main className="home">
-            <nav className="main-nav" aria-label="Main navigation">
-                {navPages.map((page) => (
-                    <a
-                    key={page.id}
-                    href={`#${page.id}`}
-                    className={activePage === page.id ? 'nav-link active' : 'nav-link'}
-                    aria-current={activePage === page.id ? 'page' : undefined}
-                    >
-                    {page.label}
-                    </a>
-                ))}
-                <button className="profile-button" type="button" disabled>
-                    <span aria-hidden="true">👤</span> Profile
-                </button>
-            </nav>
-        <header className="home-header">
-            <h1>Company name ?</h1>
+            <header className="home-header">
+                <h1>Uncle T's dealership</h1>
+                
+            </header>
+           <Navbar />
             <p>Browse vehicles and today’s best deals.</p>
-        </header>
 
         <div className="category-filter">
             <button

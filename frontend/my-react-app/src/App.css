@@ -150,3 +150,102 @@ html {
   min-height: 80vh;
   scroll-margin-top: 4rem;
 }
+.profile-page {
+  width: 100%;
+  padding: 2rem;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 3rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.document-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.document-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.document-card h3 {
+  margin: 0 0 0.25rem;
+  color: var(--text-h);
+}
+
+.document-upload {
+  flex-shrink: 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.document-upload input {
+  display: none;
+}
+
+.profile-summary {
+  text-align: center;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 160px;
+  aspect-ratio: 1;
+  place-items: center;
+  margin: 0 auto 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--code-bg);
+  font-size: 4rem;
+}
+
+.profile-summary h2 {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .profile-summary {
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .document-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.back-button {
+  margin-bottom: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  text-decoration: underline;
+}
